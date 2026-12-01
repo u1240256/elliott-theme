@@ -342,6 +342,23 @@
         {%- endif -%}
       </scroll-carousel>
 
+      {%- comment -%}
+        The gallery can open on a photo further down (the size's front photo comes after the model photo). The carousel
+        script only scrolls there once it loads, so without this the first photo flashes before jumping. Scroll there
+        right away, before the page is first drawn.
+      {%- endcomment -%}
+      <script>
+        (() => {
+          const carousel = document.getElementById('{{ product_gallery_carousel_id }}');
+          const cell = carousel?.querySelector('.product-gallery__media.is-initial');
+
+          if (!carousel || !cell || carousel.scrollWidth <= carousel.clientWidth) return;
+
+          const offset = cell.getBoundingClientRect().left - carousel.getBoundingClientRect().left;
+          carousel.scrollLeft += offset - (carousel.clientWidth - cell.offsetWidth) / 2;
+        })();
+      </script>
+
       {%- if mobile_controls == 'arrows' -%}
         <carousel-next-button aria-controls="{{ product_gallery_carousel_id }}" class="contents">
           <button type="button" class="tap-area sm:hidden">
