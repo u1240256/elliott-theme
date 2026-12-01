@@ -145,6 +145,47 @@
           assign filtered_indexes = filtered_indexes | concat: media_position
         endif
       endfor
+
+      # Photos named for an age group cover every size in it: "-0to12" photos (like a baby model or a 3-button front)
+      # only show for sizes up to 12 months, and "-12plus" photos only for 12 months and up.
+      assign has_baby_sizes = false
+      assign has_older_sizes = false
+      assign selected_is_baby = false
+
+      for size_value in size_option.values
+        assign size_range = size_value | downcase
+        assign size_is_baby = false
+
+        if size_range contains 'mo'
+          assign size_upper = size_range | remove: 'mo' | split: '-' | last | plus: 0
+          if size_upper <= 12
+            assign size_is_baby = true
+          endif
+        endif
+
+        if size_is_baby
+          assign has_baby_sizes = true
+          if size_value == size_option.selected_value
+            assign selected_is_baby = true
+          endif
+        else
+          assign has_older_sizes = true
+        endif
+      endfor
+
+      if has_baby_sizes and has_older_sizes
+        for media in product.media
+          assign media_name = media.preview_image.src | split: '/' | last | split: '?' | first | downcase
+
+          if selected_is_baby and media_name contains '-12plus' and media != default_media
+            assign media_position = media.position | sort
+            assign filtered_indexes = filtered_indexes | concat: media_position
+          elsif selected_is_baby == false and media_name contains '-0to12' and media != default_media
+            assign media_position = media.position | sort
+            assign filtered_indexes = filtered_indexes | concat: media_position
+          endif
+        endfor
+      endif
     endif
 
     assign filtered_indexes = filtered_indexes | uniq
