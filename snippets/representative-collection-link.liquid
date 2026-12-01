@@ -2,7 +2,7 @@
   Resolves a collection link to a representative product's URL instead of the collection's own shop page. With
   only a handful of items per category, sending someone to the collection page just shows the same single
   grouped product card again, so category navigation (the Baby/Kids/Accessories tiles and their nav dropdowns)
-  links straight to a product. Prefers the colourway with a "...Main" hero photo, falls back to the first
+  links straight to a product. Prefers the colourway with a "...main" hero photo (any capitalisation), falls back to the first
   available product, and falls back to the given url if the collection has no products at all.
 
   @param {object} collection - the collection to find a representative product for
@@ -17,9 +17,9 @@
   assign representative_product = collection.products.first
 
   for product in collection.products
-    assign representative_media_name = product.featured_media.preview_image.src | split: '/' | last | split: '?' | first
+    assign representative_media_name = product.featured_media.preview_image.src | split: '/' | last | split: '?' | first | downcase
 
-    if representative_media_name contains 'Main'
+    if representative_media_name contains 'main'
       assign representative_product = product
       break
     endif

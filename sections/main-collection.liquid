@@ -215,9 +215,9 @@
                   assign sub_product = sub_collection.products.first
 
                   for product in sub_collection.products
-                    assign sub_media_name = product.featured_media.preview_image.src | split: '/' | last | split: '?' | first
+                    assign sub_media_name = product.featured_media.preview_image.src | split: '/' | last | split: '?' | first | downcase
 
-                    if sub_media_name contains 'Main'
+                    if sub_media_name contains 'main'
                       assign sub_product = product
                       break
                     endif
@@ -571,9 +571,9 @@
                       # the card instead (unless it is sold out while the current pick is in stock)
                       if card_title != null
                         for other_product in collection.products
-                          assign other_media_name = other_product.featured_media.preview_image.src | split: '/' | last | split: '?' | first
+                          assign other_media_name = other_product.featured_media.preview_image.src | split: '/' | last | split: '?' | first | downcase
 
-                          unless other_media_name contains 'Main'
+                          unless other_media_name contains 'main'
                             continue
                           endunless
 
