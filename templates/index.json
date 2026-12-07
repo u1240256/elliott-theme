@@ -68,7 +68,7 @@
         "heading": "on orders over $75",
         "button_label": "Shop now",
         "link": "shopify://collections/all",
-        "accessibility_label": "Free shipping on orders over $65. Shop now",
+        "accessibility_label": "Free shipping on orders over $75. Shop now",
         "full_width": true,
         "remove_vertical_spacing": true
       }
