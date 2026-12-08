@@ -113,6 +113,20 @@
       endfor
 
       assign size_tags = size_tags | split: ','
+
+      # Age (in months) the oldest size starts at. Sizes not in months (2T, 2/3, 4/5...) count as 24 months and up.
+      assign oldest_size_from = 0
+      for size_value in size_option.values
+        assign size_value_text = size_value | downcase
+        if size_value_text contains 'mo'
+          assign size_value_from = size_value_text | remove: 'mo' | split: '-' | first | plus: 0
+        else
+          assign size_value_from = 24
+        endif
+        if size_value_from > oldest_size_from
+          assign oldest_size_from = size_value_from
+        endif
+      endfor
       assign selected_size_tag = size_option.selected_value | downcase | remove: 'mo' | replace: '-', 'to' | prepend: '-' | append: '.'
       assign has_selected_size_photos = false
 
@@ -143,6 +157,8 @@
 
         # Photos named "-<months>plus" (like "...-bottom-3plus.jpg") only show for sizes starting at that age or older,
         # so "-3plus" shows for 3-6Mo and up but not 0-3Mo. Model and main photos follow the age-group rule below instead.
+        # If none of the product's sizes reach that age (a "-12plus" photo on a 0-3Mo/3-6Mo knotted gown), the photo
+        # is the only one of its kind and always shows.
         if hide_media == false and media_name contains 'plus.'
           unless media_name contains 'model' or media_name contains 'main'
             assign selected_size_text = size_option.selected_value | downcase
@@ -151,7 +167,7 @@
               assign plus_from = media_name | split: 'plus.' | first | split: '-' | last | plus: 0
               assign selected_from = selected_size_text | remove: 'mo' | split: '-' | first | plus: 0
 
-              if selected_from < plus_from
+              if selected_from < plus_from and oldest_size_from >= plus_from
                 assign hide_media = true
               endif
             endif
