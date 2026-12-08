@@ -39,13 +39,14 @@
         "slide-3": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/MainGallery1.jpg",
-            "eyebrow": "Shop by color",
-            "heading": "Ten gentle shades to mix and match",
-            "text": "From Snuggle White to Pine Green, find the colour that feels like them.",
-            "button_label": "Shop all colors",
-            "link": "shopify://collections/all",
-            "text_position": "center"
+            "image": "shopify://shop_images/ChristmasTreeSiblings.jpg",
+            "eyebrow": "Snuggle White & Ladybug Red",
+            "heading": "Cozy Christmas mornings",
+            "text": "Soft ribbed pieces for opening presents and slow mornings by the tree.",
+            "button_label": "Shop matching sets",
+            "link": "shopify://collections/christmas-edit",
+            "desktop_whole_photo": true,
+            "text_position": "left_side"
           }
         },
         "slide-christmas": {

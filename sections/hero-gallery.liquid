@@ -18,8 +18,11 @@
             assign stock_name = 'stock-slide-' | append: stock_index
           -%}
           <div class="hero-gallery__slide{% if block.settings.link != blank %} hero-gallery__slide--linked{% endif %}" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} / {{ forloop.length }}" {{ block.shopify_attributes }}>
-            <div class="hero-gallery__media">
+            <div class="hero-gallery__media{% if block.settings.desktop_whole_photo %} hero-gallery__media--whole{% endif %}">
               {%- if block.settings.image != blank -%}
+                {%- if block.settings.desktop_whole_photo -%}
+                  {{- block.settings.image | image_url: width: 400 | image_tag: loading: loading, alt: '', class: 'hero-gallery__fill' -}}
+                {%- endif -%}
                 <picture>
                   {%- if block.settings.mobile_image != blank -%}
                     <source media="(max-width: 699px)" srcset="{{ block.settings.mobile_image | image_url: width: 800 }} 800w, {{ block.settings.mobile_image | image_url: width: 1200 }} 1200w">
@@ -309,6 +312,31 @@
 
   .hero-gallery .hero-gallery__content--no-overlay {
     background: none;
+  }
+
+  /* Tall photos on wide screens: the whole photo sits towards the right over a blurred copy of itself */
+  .hero-gallery__fill {
+    display: none;
+  }
+
+  @media screen and (min-width: 700px) {
+    .hero-gallery__media--whole .hero-gallery__fill {
+      display: block;
+      position: absolute;
+      inset: -40px;
+      width: calc(100% + 80px);
+      height: calc(100% + 80px);
+      object-fit: cover;
+      object-position: 30% 12%;
+      transform: scale(1.6);
+      transform-origin: 30% 12%;
+      filter: blur(28px) brightness(.92);
+    }
+
+    .hero-gallery__media--whole picture img {
+      object-fit: contain;
+      object-position: 100% 100%;
+    }
   }
 
   /* "Left side" slides on phones: text drops to the bottom so faces in the middle of the photo stay clear */
@@ -608,6 +636,13 @@
             { "value": "left_side", "label": "Left side (keeps the middle of the photo clear)" }
           ],
           "default": "left"
+        },
+        {
+          "type": "checkbox",
+          "id": "desktop_whole_photo",
+          "label": "Show the whole photo on desktop",
+          "info": "For tall photos: shows the full photo on the right over a soft blurred background instead of cropping it",
+          "default": false
         },
         {
           "type": "checkbox",
