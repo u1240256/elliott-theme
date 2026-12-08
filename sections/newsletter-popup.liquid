@@ -1,5 +1,13 @@
 {%- unless request.page_type == 'captcha' or section.settings.show_only_on_index and template != 'index' -%}
-  {%- unless section.settings.hide_for_account_holders and customer -%}
+  {%- liquid
+    assign hide_for_this_customer = false
+    if section.settings.hide_for_account_holders and customer
+      if customer.accepts_marketing or customer.orders_count > 0
+        assign hide_for_this_customer = true
+      endif
+    endif
+  -%}
+  {%- unless hide_for_this_customer -%}
     {%- assign posted_successfully = false -%}
     {%- assign newsletter_id = 'newsletter-' | append: section.id -%}
 
@@ -9,17 +17,28 @@
       {%- endform -%}
     {%- endcapture -%}
 
+    {%- assign popup_id = 'newsletter-popup-' | append: section.id -%}
+
+    {%- if section.settings.show_teaser and section.settings.teaser_text != blank -%}
+      <button type="button" class="newsletter-teaser" aria-controls="{{ popup_id }}" hidden>
+        {{- section.settings.teaser_text -}}
+      </button>
+    {%- endif -%}
+
     <newsletter-popup
+      id="{{ popup_id }}"
       class="pop-in newsletter-popup color-scheme color-scheme--{{ section.settings.color_scheme.id }}"
       title="Newsletter popup"
-      {% if section.settings.show_only_once %}
-        only-once
-      {% endif %}
-      {% if section.settings.trigger == 'idle' %}
-        idle-delay="{{ section.settings.idle_delay }}"
-      {% else %}
-        apparition-delay="{{ section.settings.apparition_delay }}"
-      {% endif %}
+      {%- case section.settings.trigger -%}
+        {%- when 'delay_exit' -%}{%- assign triggers = 'delay exit' -%}
+        {%- when 'exit' -%}{%- assign triggers = 'exit' -%}
+        {%- when 'idle' -%}{%- assign triggers = 'idle' -%}
+        {%- else -%}{%- assign triggers = 'delay' -%}
+      {%- endcase %}
+      triggers="{{ triggers }}"
+      apparition-delay="{{ section.settings.apparition_delay }}"
+      idle-delay="{{ section.settings.idle_delay }}"
+      reshow-after-days="{{ section.settings.reshow_after_days }}"
       {% if posted_successfully %}
         open
       {% endif %}
@@ -81,8 +100,61 @@
         {%- endif -%}
       </div>
     </newsletter-popup>
+    <div class="newsletter-popup__overlay" aria-hidden="true"></div>
   {%- endunless -%}
 {%- endunless -%}
+
+<style>
+  .newsletter-teaser {
+    position: fixed;
+    z-index: 9;
+    inset-block-end: 1.25rem;
+    inset-inline-start: 1.25rem;
+    padding: .75rem 1.25rem;
+    border-radius: 999px;
+    background: rgb(var(--button-background, 139 106 46));
+    color: rgb(var(--button-text-color, 255 255 255));
+    font-size: var(--text-xs, .75rem);
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    box-shadow: 0 4px 14px rgb(0 0 0 / .15);
+    cursor: pointer;
+  }
+
+  .newsletter-popup.pop-in {
+    z-index: 1000;
+    inset: 0;
+    margin: auto;
+    width: min(28rem, calc(100vw - 2rem));
+    height: fit-content;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    padding: 3rem 2rem 2.5rem;
+  }
+
+  .newsletter-popup__overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgb(0 0 0 / .45);
+  }
+
+  newsletter-popup[open] + .newsletter-popup__overlay {
+    display: block;
+  }
+
+  .newsletter-teaser[hidden] {
+    display: none;
+  }
+
+  @media screen and (min-width: 700px) {
+    .newsletter-teaser {
+      inset-block-end: 2rem;
+      inset-inline-start: 2rem;
+    }
+  }
+</style>
 
 {% schema %}
 {
@@ -104,10 +176,34 @@
       "id": "trigger",
       "label": "Show the popup",
       "options": [
-        { "value": "idle", "label": "When the visitor is inactive" },
-        { "value": "delay", "label": "After a delay" }
+        {
+          "value": "delay_exit",
+          "label": "After a delay or when about to leave"
+        },
+        {
+          "value": "delay",
+          "label": "After a delay"
+        },
+        {
+          "value": "exit",
+          "label": "When the visitor is about to leave"
+        },
+        {
+          "value": "idle",
+          "label": "When the visitor is inactive"
+        }
       ],
-      "default": "delay"
+      "default": "delay_exit"
+    },
+    {
+      "type": "range",
+      "id": "apparition_delay",
+      "min": 0,
+      "max": 15,
+      "step": 1,
+      "unit": "sec",
+      "label": "Delay before the popup appears",
+      "default": 5
     },
     {
       "type": "range",
@@ -121,16 +217,6 @@
       "default": 30
     },
     {
-      "type": "range",
-      "id": "apparition_delay",
-      "min": 0,
-      "max": 15,
-      "step": 1,
-      "unit": "sec",
-      "label": "t:sections.newsletter_popup.delay",
-      "default": 5
-    },
-    {
       "type": "checkbox",
       "id": "show_only_on_index",
       "label": "t:sections.newsletter_popup.show_only_on_home_page",
@@ -139,14 +225,32 @@
     {
       "type": "checkbox",
       "id": "hide_for_account_holders",
-      "label": "t:sections.newsletter_popup.hide_for_account_holders",
+      "label": "Hide for subscribed or past customers",
+      "info": "Logged-in customers who are already subscribed or have placed an order",
       "default": true
     },
     {
+      "type": "range",
+      "id": "reshow_after_days",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "d",
+      "label": "Days before showing again once closed",
+      "info": "It never shows more than once per visit, and never again after someone signs up",
+      "default": 7
+    },
+    {
       "type": "checkbox",
-      "id": "show_only_once",
-      "label": "t:sections.newsletter_popup.show_only_once",
+      "id": "show_teaser",
+      "label": "Show a small tab to reopen it after it's closed",
       "default": true
+    },
+    {
+      "type": "text",
+      "id": "teaser_text",
+      "label": "Tab text",
+      "default": "15% off"
     },
     {
       "type": "checkbox",
