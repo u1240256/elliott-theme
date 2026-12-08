@@ -73,7 +73,17 @@
             <a href="{{ card_link | default: '#' }}" class="tabbed-cards__card group" {{ block.shopify_attributes }}>
               <div class="tabbed-cards__media">
                 {%- if card_image != blank -%}
-                  {{- card_image | image_url: width: 900 | image_tag: sizes: '(max-width: 699px) 70vw, 25vw', widths: '300,400,500,600,700,800,900', class: 'zoom-image group-hover:zoom', loading: 'lazy', alt: '' -}}
+                  {%- liquid
+                    assign image_zoom = block.settings.image_zoom | default: 100 | divided_by: 100.0
+                    assign focus_x = block.settings.image_focus_x | default: 50
+                    assign focus_y = block.settings.image_focus_y | default: 50
+                    assign focus = focus_x | append: '% ' | append: focus_y | append: '%'
+                    assign image_style = 'object-position: ' | append: focus | append: '; transform-origin: ' | append: focus | append: ';'
+                    if image_zoom != 1
+                      assign image_style = image_style | append: ' transform: scale(' | append: image_zoom | append: ');'
+                    endif
+                  -%}
+                  {{- card_image | image_url: width: 1200 | image_tag: sizes: '(max-width: 699px) 70vw, 25vw', widths: '300,400,500,600,700,800,900,1200', class: 'zoom-image group-hover:zoom', loading: 'lazy', alt: '', style: image_style -}}
                 {%- elsif stock_handles contains block.settings.collection.handle -%}
                   {%- assign stock_name = 'stock-card-' | append: block.settings.collection.handle -%}
                   {%- render 'stock-image', name: stock_name, class: 'zoom-image group-hover:zoom' -%}
@@ -357,6 +367,37 @@
           "id": "image",
           "label": "Image",
           "info": "Portrait image, 3:4 ratio recommended"
+        },
+        {
+          "type": "range",
+          "id": "image_zoom",
+          "label": "Image zoom",
+          "min": 100,
+          "max": 200,
+          "step": 5,
+          "unit": "%",
+          "default": 100
+        },
+        {
+          "type": "range",
+          "id": "image_focus_x",
+          "label": "Image focus (left to right)",
+          "info": "Which part of the image stays in view when it's cropped or zoomed",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "image_focus_y",
+          "label": "Image focus (top to bottom)",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 50
         },
         {
           "type": "text",

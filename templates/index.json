@@ -94,6 +94,10 @@
           "type": "card",
           "settings": {
             "collection": "kids",
+            "image": "shopify://shop_images/solid-ladybugred-shorties-0to12-model6.jpg",
+            "image_zoom": 115,
+            "image_focus_x": 38,
+            "image_focus_y": 77,
             "label": "",
             "link": ""
           }
