@@ -39,7 +39,15 @@
         <div class="announcement-bar__ticker-items">
         {%- for block in section.blocks -%}
           <div class="announcement-bar__message" {{ block.shopify_attributes }}>
-            {%- render 'icon' with 'picto-plane', width: 15, stroke_width: 1.25 -%}
+            {%- case block.settings.icon -%}
+              {%- when 'snowflake' -%}
+                <svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.00 2.00L12.00 22.00M3.34 7.00L20.66 17.00M3.34 17.00L20.66 7.00M12.00 5.50L10.07 3.20M12.00 5.50L13.93 3.20M6.37 8.75L3.42 9.27M6.37 8.75L5.34 5.93M6.37 15.25L5.34 18.07M6.37 15.25L3.42 14.73M12.00 18.50L13.93 20.80M12.00 18.50L10.07 20.80M17.63 15.25L20.58 14.73M17.63 15.25L18.66 18.07M17.63 8.75L18.66 5.93M17.63 8.75L20.58 9.27"/></svg>
+              {%- when 'gift' -%}
+                {%- render 'icon' with 'picto-gift', width: 15, stroke_width: 1.25 -%}
+              {%- when 'none' -%}
+              {%- else -%}
+                {%- render 'icon' with 'picto-plane', width: 15, stroke_width: 1.25 -%}
+            {%- endcase -%}
             <span>{{- block.settings.text -}}</span>
           </div>
         {%- endfor -%}
@@ -75,6 +83,18 @@
           "id": "text",
           "label": "t:sections.announcement_bar.blocks.message.text",
           "default": "Announce something here"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "plane", "label": "Plane" },
+            { "value": "gift", "label": "Gift" },
+            { "value": "snowflake", "label": "Snowflake" },
+            { "value": "none", "label": "None" }
+          ],
+          "default": "plane"
         }
       ]
     }

@@ -53,7 +53,7 @@
           "background": "#ffffff",
           "background_gradient": "",
           "text_color": "#231f20",
-          "primary_button_background": "#916323",
+          "primary_button_background": "#9b2423",
           "primary_button_text_color": "#ffffff",
           "circle_button_background": "#ffffff",
           "circle_button_icon": "#1c1c1c"
@@ -105,10 +105,10 @@
       },
       "scheme-announcement": {
         "settings": {
-          "background": "#916323",
+          "background": "#2f4a37",
           "background_gradient": "",
           "text_color": "#ffffff",
-          "primary_button_background": "#916323",
+          "primary_button_background": "#2f4a37",
           "primary_button_text_color": "#ffffff",
           "circle_button_background": "#ffffff",
           "circle_button_icon": "#231f20"

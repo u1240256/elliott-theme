@@ -47,9 +47,24 @@
             "link": "shopify://collections/all",
             "text_position": "center"
           }
+        },
+        "slide-christmas": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/ChristmasHero.jpg",
+            "mobile_image": "shopify://shop_images/ChristmasHeroMobile.jpg",
+            "eyebrow": "Merry & bright",
+            "heading": "The Christmas Edit",
+            "text": "Ladybug Red, Pine Green and Snuggle White for Christmas morning, holiday photos and gifts under the tree.",
+            "button_label": "Shop the Christmas Edit",
+            "link": "shopify://collections/christmas-edit",
+            "text_position": "center",
+            "darken_image": false
+          }
         }
       },
       "block_order": [
+        "slide-christmas",
         "slide-1",
         "slide-2",
         "slide-3"
@@ -329,10 +344,100 @@
         "overlay_color": "#000000",
         "overlay_opacity": 30
       }
+    },
+    "christmas-matching": {
+      "type": "featured-collections",
+      "blocks": {
+        "ladybug-red": {
+          "type": "collection",
+          "settings": {
+            "collection": "christmas-edit",
+            "products_count": 6,
+            "products": [
+              "ladybug-red-8x5-ribbed-twirl-dress",
+              "ladybug-red-8x5-ribbed-romper",
+              "ladybug-red-8x5-ribbed-bubble-romper",
+              "ladybug-red-8x5-ribbed-zipper-footies",
+              "ladybug-red-8x5-ribbed-top-bottoms",
+              "ladybug-red-solid-jersey-knotted-hat"
+            ],
+            "vary_products": false,
+            "title": "Ladybug Red",
+            "link_url": "shopify://collections/christmas-edit",
+            "link_text": "Shop the Christmas Edit"
+          }
+        },
+        "pine-green": {
+          "type": "collection",
+          "settings": {
+            "collection": "christmas-edit",
+            "products_count": 6,
+            "products": [
+              "pine-green-8x5-ribbed-twirl-dress",
+              "pine-green-8x5-ribbed-romper",
+              "pine-green-8x5-ribbed-bubble-romper",
+              "pine-green-8x5-ribbed-zipper-footies",
+              "pine-green-8x5-ribbed-top-bottoms",
+              "pine-green-solid-jersey-knotted-hat"
+            ],
+            "vary_products": false,
+            "title": "Pine Green",
+            "link_url": "shopify://collections/christmas-edit",
+            "link_text": "Shop the Christmas Edit"
+          }
+        },
+        "snuggle-white": {
+          "type": "collection",
+          "settings": {
+            "collection": "christmas-edit",
+            "products_count": 6,
+            "products": [
+              "snuggle-white-8x5-ribbed-twirl-dress",
+              "snuggle-white-8x5-ribbed-romper",
+              "snuggle-white-8x5-ribbed-bubble-romper",
+              "snuggle-white-8x5-ribbed-zipper-footies",
+              "snuggle-white-8x5-ribbed-top-bottoms",
+              "snuggle-white-solid-jersey-knotted-hat"
+            ],
+            "vary_products": false,
+            "title": "Snuggle White",
+            "link_url": "shopify://collections/christmas-edit",
+            "link_text": "Shop the Christmas Edit"
+          }
+        }
+      },
+      "block_order": [
+        "ladybug-red",
+        "pine-green",
+        "snuggle-white"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "separate_section_with_border": false,
+        "hide_product_information": false,
+        "stack_products": false,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 5,
+        "horizontal_spacing_factor": 1,
+        "vertical_spacing_factor": 1,
+        "link_position": "bottom",
+        "header_alignment": "center",
+        "heading_style": "h2",
+        "subheading": "Matching for Christmas",
+        "hide_collection_title": false
+      }
+    },
+    "snowfall": {
+      "type": "snowfall",
+      "settings": {
+        "enabled": true,
+        "density": 70
+      }
     }
   },
   "order": [
     "hero-gallery",
+    "christmas-matching",
     "promo-banner",
     "our-favorites",
     "selling-fast",
@@ -341,6 +446,7 @@
     "perfect-sleeper",
     "brand-promise",
     "brand-story",
-    "newsletter"
+    "newsletter",
+    "snowfall"
   ]
 }

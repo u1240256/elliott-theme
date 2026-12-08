@@ -14,14 +14,23 @@
     "announcement_bar_nADt8t": {
       "type": "announcement-bar",
       "blocks": {
+        "message_christmas": {
+          "type": "message",
+          "settings": {
+            "text": "Shop the <a href=\"/collections/christmas-edit\">Christmas Edit</a> for matching holiday outfits",
+            "icon": "snowflake"
+          }
+        },
         "message_Xehx8E": {
           "type": "message",
           "settings": {
-            "text": "Free US shipping on orders $75+"
+            "text": "Free US shipping on orders $75+",
+            "icon": "gift"
           }
         }
       },
       "block_order": [
+        "message_christmas",
         "message_Xehx8E"
       ],
       "name": "t:sections.announcement_bar.name",

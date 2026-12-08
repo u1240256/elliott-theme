@@ -31,7 +31,7 @@
               {%- endif -%}
             </div>
 
-            <div class="hero-gallery__content hero-gallery__content--{{ block.settings.text_position }}">
+            <div class="hero-gallery__content hero-gallery__content--{{ block.settings.text_position }}{% if block.settings.darken_image == false %} hero-gallery__content--no-overlay{% endif %}">
               <div class="hero-gallery__text">
                 {%- if block.settings.eyebrow != blank -%}
                   <p class="hero-gallery__eyebrow">{{ block.settings.eyebrow }}</p>
@@ -305,6 +305,10 @@
   .hero-gallery__dot[aria-current="true"] {
     width: 1.5rem;
     background: #b47b2b;
+  }
+
+  .hero-gallery .hero-gallery__content--no-overlay {
+    background: none;
   }
 
   @media screen and (min-width: 700px) {
@@ -581,6 +585,13 @@
             { "value": "right", "label": "Right" }
           ],
           "default": "left"
+        },
+        {
+          "type": "checkbox",
+          "id": "darken_image",
+          "label": "Darken image behind text",
+          "info": "Turn off for images that already leave a plain, dark space for the text",
+          "default": true
         }
       ]
     }
