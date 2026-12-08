@@ -141,6 +141,23 @@
           assign hide_media = true
         endif
 
+        # Photos named "-<months>plus" (like "...-bottom-3plus.jpg") only show for sizes starting at that age or older,
+        # so "-3plus" shows for 3-6Mo and up but not 0-3Mo. Model and main photos follow the age-group rule below instead.
+        if hide_media == false and media_name contains 'plus.'
+          unless media_name contains 'model' or media_name contains 'main'
+            assign selected_size_text = size_option.selected_value | downcase
+
+            if selected_size_text contains 'mo'
+              assign plus_from = media_name | split: 'plus.' | first | split: '-' | last | plus: 0
+              assign selected_from = selected_size_text | remove: 'mo' | split: '-' | first | plus: 0
+
+              if selected_from < plus_from
+                assign hide_media = true
+              endif
+            endif
+          endunless
+        endif
+
         if hide_media and media != default_media
           assign media_position = media.position | sort
           assign filtered_indexes = filtered_indexes | concat: media_position
