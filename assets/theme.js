@@ -3154,10 +3154,13 @@ onSectionRerender_fn = function(event) {
   // Switching sizes goes to the new size's front photo (the model photo stays first in the list). Without a front
   // photo, the gallery goes to its first photo.
   const isFront = (cell) => (cell?.querySelector("img")?.getAttribute("src") || "").split("?")[0].split("/").pop().toLowerCase().includes("-front");
-  if (galleryMarkup.filteredIndex !== this.filteredIndexes) {
-    this.carousel.filter(galleryMarkup.filteredIndexes);
-    this.setAttribute("filtered-indexes", galleryMarkup.getAttribute("filtered-indexes"));
-  }
+  // Once a size is picked, model photos follow the strict age-group rule (3-button models for 0-12Mo, 4-button
+  // models for 12 months and up), given in "size-filtered-indexes". The looser "filtered-indexes" only applies when the
+  // product is first opened, so it can open on the model photo.
+  const sizeFilteredAttribute = galleryMarkup.getAttribute("size-filtered-indexes") || galleryMarkup.getAttribute("filtered-indexes");
+  const sizeFilteredIndexes = JSON.parse(sizeFilteredAttribute).map((index) => parseInt(index) - 1);
+  this.carousel.filter(sizeFilteredIndexes);
+  this.setAttribute("filtered-indexes", sizeFilteredAttribute);
   if (this.carousel.isScrollable) {
     const frontIndex = this.carousel.cells.findIndex(isFront);
     this.carousel.select(Math.max(frontIndex, 0), { instant: true });

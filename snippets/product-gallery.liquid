@@ -67,6 +67,7 @@
   assign default_media = product.selected_or_first_available_variant.featured_media | default: product.featured_media
   assign product_gallery_carousel_id = 'product-gallery-carousel-' | append: product.id | append: '-' | append: section.id
   assign filtered_indexes = null | sort
+  assign size_filtered_indexes = nil
 
   if product.variants.size > 1
     for media in product.media
@@ -173,9 +174,15 @@
         endif
       endfor
 
-      # Model and main photos are the exception: a product's only model photo shows at every size, even when it is
-      # named for an age group, so the gallery can always open on it. It is hidden only when the product also has a
-      # model photo for the selected age group.
+      # Model and main photos follow the same rule: a 3-button model ("-0to12", or a model photo with no age group in
+      # its name, which is always a baby) belongs to 0-12Mo, and a 4-button model ("-12plus") to 12 months and up.
+      #
+      # Two lists come out of this. "size_filtered_indexes" applies that rule strictly, and is what the gallery uses
+      # once someone picks a size (see theme.js). "filtered_indexes", used when a product (or colour) is first opened,
+      # also keeps the model photo so the gallery can open on it, unless the product has a model photo of its own for
+      # the selected age group.
+      assign size_filtered_indexes = filtered_indexes
+
       if has_baby_sizes and has_older_sizes
         assign has_model_for_selected_group = false
 
@@ -183,35 +190,54 @@
           assign media_name = media.preview_image.src | split: '/' | last | split: '?' | first | downcase
 
           if media_name contains 'model' or media_name contains 'main'
-            if selected_is_baby and media_name contains '-12plus'
-              continue
-            elsif selected_is_baby == false and media_name contains '-0to12'
-              continue
+            if media_name contains '-12plus'
+              assign model_is_baby = false
+            else
+              assign model_is_baby = true
             endif
 
-            assign has_model_for_selected_group = true
-            break
+            if model_is_baby == selected_is_baby
+              assign has_model_for_selected_group = true
+              break
+            endif
           endif
         endfor
 
         for media in product.media
           assign media_name = media.preview_image.src | split: '/' | last | split: '?' | first | downcase
+          assign media_is_model = false
+          assign media_group = ''
 
-          if has_model_for_selected_group == false
-            if media_name contains 'model' or media_name contains 'main'
-              continue
-            endif
+          if media_name contains 'model' or media_name contains 'main'
+            assign media_is_model = true
           endif
 
-          if selected_is_baby and media_name contains '-12plus' and media != default_media
+          if media_name contains '-12plus'
+            assign media_group = 'older'
+          elsif media_name contains '-0to12' or media_is_model
+            assign media_group = 'baby'
+          endif
+
+          assign hide_media = false
+
+          if selected_is_baby and media_group == 'older'
+            assign hide_media = true
+          elsif selected_is_baby == false and media_group == 'baby'
+            assign hide_media = true
+          endif
+
+          if hide_media and media != default_media
             assign media_position = media.position | sort
-            assign filtered_indexes = filtered_indexes | concat: media_position
-          elsif selected_is_baby == false and media_name contains '-0to12' and media != default_media
-            assign media_position = media.position | sort
-            assign filtered_indexes = filtered_indexes | concat: media_position
+            assign size_filtered_indexes = size_filtered_indexes | concat: media_position
+
+            unless media_is_model and has_model_for_selected_group == false
+              assign filtered_indexes = filtered_indexes | concat: media_position
+            endunless
           endif
         endfor
       endif
+
+      assign size_filtered_indexes = size_filtered_indexes | uniq
     endif
 
     assign filtered_indexes = filtered_indexes | uniq
@@ -258,6 +284,7 @@
   class="product-gallery"
   form="{{ product_form_id }}"
   filtered-indexes="{{ filtered_indexes | json }}"
+  {% if size_filtered_indexes %}size-filtered-indexes="{{ size_filtered_indexes | json }}"{% endif %}
   {% if product.media.size > 1 %}
     data-slide-transition
   {% endif %}
