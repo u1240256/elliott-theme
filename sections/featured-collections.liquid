@@ -86,7 +86,13 @@
 
                 {%- liquid
                   assign loop_limit = block.settings.products_count
-                  if block.settings.vary_products
+                  assign source_products = block.settings.collection.products
+                  assign use_hand_picked = false
+                  if block.settings.products != blank
+                    assign source_products = block.settings.products
+                    assign use_hand_picked = true
+                  endif
+                  if block.settings.vary_products and use_hand_picked == false
                     assign loop_limit = 50
                     capture picked
                       render 'varied-products', products: block.settings.collection.products, count: block.settings.products_count
@@ -95,8 +101,8 @@
                   assign card_position = 0
                 -%}
 
-                {%- for product in block.settings.collection.products limit: loop_limit -%}
-                  {%- if block.settings.vary_products -%}
+                {%- for product in source_products limit: loop_limit -%}
+                  {%- if block.settings.vary_products and use_hand_picked == false -%}
                     {%- assign picked_key = ',' | append: product.handle | append: ',' -%}
                     {%- unless picked contains picked_key -%}{%- continue -%}{%- endunless -%}
                   {%- endif -%}
@@ -350,6 +356,13 @@
           "type": "collection",
           "id": "collection",
           "label": "t:sections.featured_collections.blocks.collection.collection"
+        },
+        {
+          "type": "product_list",
+          "id": "products",
+          "label": "Hand-picked products",
+          "info": "Shows these products in this order instead of the collection's products. Leave empty to use the collection.",
+          "limit": 50
         },
         {
           "type": "range",

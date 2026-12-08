@@ -230,6 +230,13 @@
           "settings": {
             "collection": "all",
             "products_count": 10,
+            "products": [
+              "ladybug-red-solid-jersey-bubble-romper",
+              "pine-green-solid-jersey-romper",
+              "snuggle-white-solid-jersey-shorties",
+              "ladybug-red-solid-jersey-swaddles",
+              "pine-green-solid-jersey-top-bottoms"
+            ],
             "vary_products": true,
             "title": "New & Trending",
             "link_url": "shopify://collections/new-arrivals",
