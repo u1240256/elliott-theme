@@ -181,9 +181,22 @@
       # once someone picks a size (see theme.js). "filtered_indexes", used when a product (or colour) is first opened,
       # also keeps the model photo so the gallery can open on it, unless the product has a model photo of its own for
       # the selected age group.
+      # This only applies to garments that come in 3-button and 4-button versions (Bubble Romper, Romper, Shorties, Top &
+      # Bottoms), which is known from photos named "-0to12" or "-12plus". Others, like Zipper Footies, show their model
+      # photo at every size.
       assign size_filtered_indexes = filtered_indexes
+      assign has_button_versions = false
 
-      if has_baby_sizes and has_older_sizes
+      for media in product.media
+        assign media_name = media.preview_image.src | split: '/' | last | split: '?' | first | downcase
+
+        if media_name contains '-0to12' or media_name contains '-12plus'
+          assign has_button_versions = true
+          break
+        endif
+      endfor
+
+      if has_baby_sizes and has_older_sizes and has_button_versions
         assign has_model_for_selected_group = false
 
         for media in product.media
