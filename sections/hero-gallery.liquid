@@ -311,6 +311,15 @@
     background: none;
   }
 
+  /* "Left side" slides on phones: text drops to the bottom so faces in the middle of the photo stay clear */
+  @media screen and (max-width: 699px) {
+    .hero-gallery__content--left_side {
+      align-items: flex-end;
+      padding-bottom: 3.5rem;
+      background: linear-gradient(to bottom, rgb(35 31 32 / .5), rgb(35 31 32 / 0) 20%, rgb(35 31 32 / 0) 38%, rgb(35 31 32 / .35) 56%, rgb(35 31 32 / .72));
+    }
+  }
+
   @media screen and (min-width: 700px) {
     .hero-gallery {
       --hero-peek: 0px;
@@ -351,6 +360,19 @@
 
     .hero-gallery__content--center {
       background: linear-gradient(to bottom, rgb(35 31 32 / .34), rgb(35 31 32 / .58));
+    }
+
+    /* "Left side": text sits over the left of the photo so subjects in the middle stay clear */
+    .hero-gallery__content--left_side {
+      justify-content: flex-start;
+      text-align: left;
+      padding-inline: 6rem;
+      background: linear-gradient(to right, rgb(35 31 32 / .62), rgb(35 31 32 / .38) 38%, rgb(35 31 32 / 0) 62%);
+    }
+
+    .hero-gallery__content--left_side .hero-gallery__text {
+      justify-items: start;
+      max-width: min(25rem, 32vw);
     }
 
     .hero-gallery__heading {
@@ -582,7 +604,8 @@
           "options": [
             { "value": "left", "label": "Left" },
             { "value": "center", "label": "Center" },
-            { "value": "right", "label": "Right" }
+            { "value": "right", "label": "Right" },
+            { "value": "left_side", "label": "Left side (keeps the middle of the photo clear)" }
           ],
           "default": "left"
         },

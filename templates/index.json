@@ -15,13 +15,13 @@
         "slide-1": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/MainGallery2.jpg",
+            "image": "shopify://shop_images/ChristmasMorningFireplace.jpg",
             "eyebrow": "Soft. Safe. Made for little ones.",
             "heading": "The ultimate gift guide",
             "text": "Thoughtful, cosy pieces for the newest member of the family.",
             "button_label": "Shop best sellers",
             "link": "shopify://collections/best-sellers",
-            "text_position": "center"
+            "text_position": "left_side"
           }
         },
         "slide-2": {
