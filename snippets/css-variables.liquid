@@ -19,6 +19,11 @@
     {{ heading_font_italic | font_face: font_display: 'fallback' }}
   {%- endif -%}
 
+  {%- assign heading_font_bold = settings.heading_font | font_modify: 'weight', '700' -%}
+  {%- if heading_font_bold -%}
+    {{ heading_font_bold | font_face: font_display: 'fallback' }}
+  {%- endif -%}
+
   /* Typography (body) */
   {{ settings.text_font | font_face: font_display: 'fallback' }}
 
