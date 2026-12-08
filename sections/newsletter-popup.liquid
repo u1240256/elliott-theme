@@ -178,7 +178,7 @@
       "options": [
         {
           "value": "delay_exit",
-          "label": "After a delay, or when the visitor is about to leave"
+          "label": "After a delay or when about to leave"
         },
         {
           "value": "delay",
@@ -225,7 +225,8 @@
     {
       "type": "checkbox",
       "id": "hide_for_account_holders",
-      "label": "Hide for logged-in customers who have subscribed or ordered",
+      "label": "Hide for subscribed or past customers",
+      "info": "Logged-in customers who are already subscribed or have placed an order",
       "default": true
     },
     {
@@ -235,7 +236,7 @@
       "max": 30,
       "step": 1,
       "unit": "d",
-      "label": "After it's closed, wait this many days before showing it again",
+      "label": "Days before showing again once closed",
       "info": "It never shows more than once per visit, and never again after someone signs up",
       "default": 7
     },
