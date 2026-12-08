@@ -100,6 +100,7 @@
         {%- endif -%}
       </div>
     </newsletter-popup>
+    <div class="newsletter-popup__overlay" aria-hidden="true"></div>
   {%- endunless -%}
 {%- endunless -%}
 
@@ -118,6 +119,29 @@
     text-transform: uppercase;
     box-shadow: 0 4px 14px rgb(0 0 0 / .15);
     cursor: pointer;
+  }
+
+  .newsletter-popup.pop-in {
+    z-index: 1000;
+    inset: 0;
+    margin: auto;
+    width: min(28rem, calc(100vw - 2rem));
+    height: fit-content;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    padding: 3rem 2rem 2.5rem;
+  }
+
+  .newsletter-popup__overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgb(0 0 0 / .45);
+  }
+
+  newsletter-popup[open] + .newsletter-popup__overlay {
+    display: block;
   }
 
   .newsletter-teaser[hidden] {

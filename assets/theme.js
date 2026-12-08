@@ -5495,6 +5495,14 @@ var NewsletterPopup = class extends PopIn {
     this.abortController.signal.addEventListener("abort", () => clearTimeout(timer));
     restart();
   }
+  // Shown as a centred modal: the page behind is dimmed and can't be scrolled or used until the popup is closed
+  // (close button, Escape, or a click on the dimmed background).
+  get shouldTrapFocus() {
+    return true;
+  }
+  get shouldLock() {
+    return true;
+  }
   get apparitionDelay() {
     return parseInt(this.getAttribute("apparition-delay") || 0) * 1e3;
   }
