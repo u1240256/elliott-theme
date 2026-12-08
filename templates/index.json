@@ -27,13 +27,14 @@
         "slide-2": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/MainGallery3.jpg",
-            "eyebrow": "New arrivals",
-            "heading": "Made for little adventures",
-            "text": "Buttery-soft ribbed sets for slow mornings and sunny afternoons.",
+            "image": "shopify://shop_images/ChristmasCocoaCrew.jpg",
+            "eyebrow": "Hot cocoa & twinkle lights",
+            "heading": "Merry little moments",
+            "text": "Ribbed sets in every shade for cozy nights by the fire.",
             "button_label": "Shop new arrivals",
             "link": "shopify://collections/new-arrivals",
-            "text_position": "center"
+            "text_position": "left_side",
+            "desktop_whole_photo": true
           }
         },
         "slide-3": {
