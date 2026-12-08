@@ -173,9 +173,35 @@
         endif
       endfor
 
+      # Model and main photos are the exception: a product's only model photo shows at every size, even when it is
+      # named for an age group, so the gallery can always open on it. It is hidden only when the product also has a
+      # model photo for the selected age group.
       if has_baby_sizes and has_older_sizes
+        assign has_model_for_selected_group = false
+
         for media in product.media
           assign media_name = media.preview_image.src | split: '/' | last | split: '?' | first | downcase
+
+          if media_name contains 'model' or media_name contains 'main'
+            if selected_is_baby and media_name contains '-12plus'
+              continue
+            elsif selected_is_baby == false and media_name contains '-0to12'
+              continue
+            endif
+
+            assign has_model_for_selected_group = true
+            break
+          endif
+        endfor
+
+        for media in product.media
+          assign media_name = media.preview_image.src | split: '/' | last | split: '?' | first | downcase
+
+          if has_model_for_selected_group == false
+            if media_name contains 'model' or media_name contains 'main'
+              continue
+            endif
+          endif
 
           if selected_is_baby and media_name contains '-12plus' and media != default_media
             assign media_position = media.position | sort
