@@ -478,3 +478,19 @@
 .footer .social-media--list .social-media__item {
   opacity: .85;
 }
+
+/* Product page: bigger title, option labels, fabric headings, size buttons and stock note */
+.product-info .product-title { font-size: 2.5rem; }
+.product-info .variant-picker__option-info,
+.product-info .fabric-colors > div:first-child,
+.product-info .inventory { font-size: 1.0625rem; }
+.product-info .fabric-colors__title { font-size: 0.875rem; }
+.product-info .block-swatch { font-size: 1.0625rem; }
+@media screen and (min-width: 1000px) {
+  .product-info .product-title { font-size: 3rem; }
+  .product-info .variant-picker__option-info,
+  .product-info .fabric-colors > div:first-child,
+  .product-info .inventory,
+  .product-info .block-swatch { font-size: 1.1875rem; }
+  .product-info .fabric-colors__title { font-size: 0.9375rem; }
+}
