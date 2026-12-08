@@ -13,7 +13,9 @@
 
 <style>
   #shopify-section-{{ section.id }} {
-    position: relative;
+    /* Sticks to the top like the header, so the lights stay on screen while scrolling */
+    position: {% if section.settings.sticky %}sticky{% else %}relative{% endif %};
+    top: calc(var(--announcement-bar-is-sticky, 0) * var(--announcement-bar-height, 0px));
     z-index: 5;
     {%- if hanging -%}
       height: 0;
@@ -124,6 +126,12 @@
         { "value": "hanging", "label": "Hanging over the next section" }
       ],
       "default": "hanging"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky",
+      "label": "Stay at the top while scrolling",
+      "default": true
     },
     {
       "type": "checkbox",
