@@ -494,3 +494,8 @@
   .product-info .block-swatch { font-size: 1.1875rem; }
   .product-info .fabric-colors__title { font-size: 0.9375rem; }
 }
+
+/* Category tile names on sub-collection pages (e.g. Accessories: Headbands, Knotted Hats, Mittens): bold */
+.product-card--category .product-title {
+  font-weight: 700;
+}
