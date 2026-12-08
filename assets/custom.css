@@ -499,3 +499,11 @@
 .product-card--category .product-title {
   font-weight: 700;
 }
+
+/* Mobile: white logo over the home slider, to match the white menu, search and cart icons.
+   Switches back to the normal logo once the header turns solid on scroll. */
+@media screen and (max-width: 999px) {
+  body:has(main > .shopify-section--hero-gallery) .shopify-section--header .header:not(.is-solid) .header__logo-image {
+    filter: brightness(0) invert(1);
+  }
+}
