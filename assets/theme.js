@@ -5410,20 +5410,74 @@ if (!window.customElements.get("multiple-media-with-text")) {
 }
 
 // js/sections/newsletter-popup.js
+// Customised: the popup can open after some time on the site, when the visitor is about to leave, or after a period of
+// inactivity ("triggers" attribute, any combination, whichever comes first). It opens at most once per visit. Once it
+// has been closed it stays away for "reshow-after-days" days, and a small teaser button (any element with
+// aria-controls pointing at the popup) lets the visitor reopen it. After a successful signup it never opens again.
 var NewsletterPopup = class extends PopIn {
   connectedCallback() {
     super.connectedCallback();
+    this.updateTeasers();
     if (!this.shouldAppearAutomatically) {
       return;
     }
-    if (this.hasAttribute("idle-delay")) {
+    const triggers = (this.getAttribute("triggers") || "delay").split(" ");
+    if (triggers.includes("delay")) {
+      const delayTimer = setTimeout(() => this.showAutomatically(), this.apparitionDelay);
+      this.abortController.signal.addEventListener("abort", () => clearTimeout(delayTimer));
+    }
+    if (triggers.includes("exit")) {
+      this.listenForExitIntent();
+    }
+    if (triggers.includes("idle")) {
       this.startIdleTimer();
-    } else {
-      setTimeout(() => this.show(), this.apparitionDelay);
+    }
+  }
+  // Returns false when the popup should open but can't yet (another drawer or popup is open, or the tab is hidden).
+  showAutomatically() {
+    if (this.open || this.hasShownAutomatically || !this.shouldAppearAutomatically) {
+      return true;
+    }
+    const otherOverlayOpen = Array.from(document.querySelectorAll("[open]")).some((element) => element !== this && element.tagName !== "DETAILS" && element.tagName !== "DIALOG-CLOSE-BUTTON");
+    if (document.hidden || otherOverlayOpen) {
+      const retryTimer = setTimeout(() => this.showAutomatically(), 2e3);
+      this.abortController.signal.addEventListener("abort", () => clearTimeout(retryTimer));
+      return false;
+    }
+    this.hasShownAutomatically = true;
+    this.show();
+    return true;
+  }
+  // Desktop: the mouse leaves through the top of the window (towards the tabs, address bar or back button).
+  // Touch screens: a quick scroll back up after reading part of the page. Neither fires in the first 3 seconds.
+  listenForExitIntent() {
+    const options = { passive: true, signal: this.abortController.signal };
+    const armedAt = Date.now() + 3e3;
+    document.addEventListener("mouseout", (event) => {
+      if (Date.now() > armedAt && !event.relatedTarget && event.clientY <= 0) {
+        this.showAutomatically();
+      }
+    }, options);
+    if (window.matchMedia("(pointer: coarse)").matches) {
+      let lastY = window.scrollY;
+      let lastTime = Date.now();
+      let deepestY = lastY;
+      window.addEventListener("scroll", () => {
+        const now = Date.now();
+        const y = window.scrollY;
+        deepestY = Math.max(deepestY, y);
+        const scrolledUpFast = lastY - y > 120 && now - lastTime < 250;
+        if (now > armedAt && deepestY > window.innerHeight && scrolledUpFast) {
+          this.showAutomatically();
+        }
+        if (now - lastTime > 100) {
+          lastY = y;
+          lastTime = now;
+        }
+      }, options);
     }
   }
   // Opens the popup once the visitor has done nothing (no mouse, keyboard, scroll or touch) for "idle-delay" seconds.
-  // Any activity restarts the countdown. It waits while another drawer or popup is open or the tab is in the background.
   startIdleTimer() {
     const idleDelay = parseInt(this.getAttribute("idle-delay") || 30) * 1e3;
     const activityEvents = ["mousemove", "mousedown", "keydown", "scroll", "wheel", "touchstart"];
@@ -5431,22 +5485,11 @@ var NewsletterPopup = class extends PopIn {
     let timer;
     const restart = () => {
       clearTimeout(timer);
-      timer = setTimeout(onIdle, idleDelay);
-    };
-    const stop = () => {
-      clearTimeout(timer);
-      activityEvents.forEach((eventName) => window.removeEventListener(eventName, restart, listenerOptions));
-    };
-    const onIdle = () => {
-      const otherOverlayOpen = Array.from(document.querySelectorAll("[open]")).some((element) => element !== this && element.tagName !== "DETAILS" && element.tagName !== "DIALOG-CLOSE-BUTTON");
-      if (document.hidden || otherOverlayOpen) {
-        restart();
-        return;
-      }
-      stop();
-      if (this.shouldAppearAutomatically) {
-        this.show();
-      }
+      timer = setTimeout(() => {
+        if (this.showAutomatically()) {
+          activityEvents.forEach((eventName) => window.removeEventListener(eventName, restart, listenerOptions));
+        }
+      }, idleDelay);
     };
     activityEvents.forEach((eventName) => window.addEventListener(eventName, restart, listenerOptions));
     this.abortController.signal.addEventListener("abort", () => clearTimeout(timer));
@@ -5455,14 +5498,32 @@ var NewsletterPopup = class extends PopIn {
   get apparitionDelay() {
     return parseInt(this.getAttribute("apparition-delay") || 0) * 1e3;
   }
+  get hasSignedUp() {
+    return localStorage.getItem("theme:popup-filled") === "true";
+  }
   get shouldAppearAutomatically() {
-    return !(localStorage.getItem("theme:popup-filled") === "true" || // Never open if popup has been filled successfully
-    this.hasAttribute("only-once") && localStorage.getItem("theme:popup-appeared") === "true");
+    if (this.hasSignedUp || sessionStorage.getItem("theme:popup-shown-this-visit") === "true") {
+      return false;
+    }
+    const dismissedAt = parseInt(localStorage.getItem("theme:popup-dismissed-at") || 0);
+    const reshowAfterDays = parseFloat(this.getAttribute("reshow-after-days") || 7);
+    return !dismissedAt || Date.now() - dismissedAt > reshowAfterDays * 864e5;
+  }
+  updateTeasers() {
+    const closedBefore = localStorage.getItem("theme:popup-dismissed-at") !== null;
+    this.controls.forEach((teaser) => {
+      teaser.hidden = this.hasSignedUp || this.open || !closedBefore;
+    });
   }
   attributeChangedCallback(name, oldValue, newValue) {
     super.attributeChangedCallback(name, oldValue, newValue);
-    if (name === "open" && this.open) {
-      localStorage.setItem("theme:popup-appeared", "true");
+    if (name === "open") {
+      if (this.open) {
+        sessionStorage.setItem("theme:popup-shown-this-visit", "true");
+      } else if (oldValue !== null && !this.hasSignedUp) {
+        localStorage.setItem("theme:popup-dismissed-at", String(Date.now()));
+      }
+      this.updateTeasers();
     }
   }
 };
