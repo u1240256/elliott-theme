@@ -1,0 +1,164 @@
+{%- comment -%}
+  A string of twinkling Christmas lights. "Strip" draws its own coloured band (can stand in for the announcement bar);
+  "Hanging" has no height of its own and drapes the lights over the top edge of whatever comes after it.
+  Bulbs sit at the low point of each sagging wire segment, so the wire and bulbs always line up.
+{%- endcomment -%}
+
+{%- liquid
+  assign hanging = false
+  if section.settings.style == 'hanging'
+    assign hanging = true
+  endif
+-%}
+
+<style>
+  #shopify-section-{{ section.id }} {
+    position: relative;
+    z-index: 5;
+    {%- if hanging -%}
+      height: 0;
+    {%- endif -%}
+  }
+
+  #shopify-section-{{ section.id }} .xmas-lights {
+    --xmas-cell: {{ section.settings.spacing }}px;
+    display: flex;
+    overflow: hidden;
+    pointer-events: none;
+    {%- if hanging -%}
+      position: absolute;
+      inset-inline: 0;
+      top: 0;
+    {%- else -%}
+      background: {{ section.settings.background }};
+      padding-block-end: 6px;
+    {%- endif -%}
+  }
+
+  #shopify-section-{{ section.id }} .xmas-lights__cell {
+    position: relative;
+    flex: none;
+    width: var(--xmas-cell);
+    height: 26px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M0 1.5 Q50 15 100 1.5' fill='none' stroke='%23{{ section.settings.wire_color | remove: '#' }}' stroke-width='2.4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") top / 100% 10px no-repeat;
+  }
+
+  #shopify-section-{{ section.id }} .xmas-lights__bulb {
+    position: absolute;
+    left: 50%;
+    top: 8px;
+    width: 8px;
+    height: 12px;
+    margin-left: -4px;
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    background: var(--bulb);
+    box-shadow: 0 2px 8px 1px var(--bulb);
+    transform: rotate(var(--tilt, 0deg));
+    transform-origin: 50% -2px;
+    animation: xmas-twinkle var(--speed, 2.4s) ease-in-out var(--delay, 0s) infinite alternate;
+  }
+
+  #shopify-section-{{ section.id }} .xmas-lights__bulb::before {
+    /* socket */
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: -3px;
+    width: 5px;
+    height: 4px;
+    margin-left: -2.5px;
+    border-radius: 1px;
+    background: {{ section.settings.wire_color }};
+  }
+
+  #shopify-section-{{ section.id }} .xmas-lights__cell:nth-child(5n+1) .xmas-lights__bulb { --bulb: #e0283c; --delay: 0s; --tilt: -8deg; }
+  #shopify-section-{{ section.id }} .xmas-lights__cell:nth-child(5n+2) .xmas-lights__bulb { --bulb: #f6c033; --delay: .7s; --tilt: 6deg; --speed: 2.9s; }
+  #shopify-section-{{ section.id }} .xmas-lights__cell:nth-child(5n+3) .xmas-lights__bulb { --bulb: #3dbb5a; --delay: 1.3s; --tilt: -4deg; --speed: 2.1s; }
+  #shopify-section-{{ section.id }} .xmas-lights__cell:nth-child(5n+4) .xmas-lights__bulb { --bulb: #3b8fe8; --delay: .4s; --tilt: 9deg; --speed: 3.2s; }
+  #shopify-section-{{ section.id }} .xmas-lights__cell:nth-child(5n) .xmas-lights__bulb { --bulb: #fff1c1; --delay: 1.8s; --tilt: -6deg; --speed: 2.6s; }
+  #shopify-section-{{ section.id }} .xmas-lights__cell:nth-child(7n) .xmas-lights__bulb { --delay: 2.2s; }
+
+  @keyframes xmas-twinkle {
+    0%, 35% { opacity: 1; filter: brightness(1.15); }
+    100% { opacity: .35; filter: brightness(.7); box-shadow: 0 2px 4px 0 var(--bulb); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #shopify-section-{{ section.id }} .xmas-lights__bulb { animation: none; }
+  }
+
+  {%- unless section.settings.twinkle -%}
+    #shopify-section-{{ section.id }} .xmas-lights__bulb { animation: none; }
+  {%- endunless -%}
+</style>
+
+{%- if section.settings.enabled -%}
+  <div class="xmas-lights" aria-hidden="true">
+    {%- for i in (1..90) -%}
+      <span class="xmas-lights__cell"><span class="xmas-lights__bulb"></span></span>
+    {%- endfor -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Christmas lights",
+  "class": "shopify-section--christmas-lights",
+  "tag": "div",
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Show lights",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "options": [
+        { "value": "strip", "label": "Strip with its own background" },
+        { "value": "hanging", "label": "Hanging over the next section" }
+      ],
+      "default": "hanging"
+    },
+    {
+      "type": "checkbox",
+      "id": "twinkle",
+      "label": "Twinkle",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "spacing",
+      "label": "Space between bulbs",
+      "min": 32,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "color",
+      "id": "wire_color",
+      "label": "Wire colour",
+      "default": "#1f3527"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Strip background",
+      "info": "Only used by the Strip style",
+      "default": "#2f4a37"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Christmas lights"
+    }
+  ]
+}
+{% endschema %}

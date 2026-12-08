@@ -80,10 +80,22 @@
         "show_locale_selector": false,
         "transparent_header_text_color": "#ffffff"
       }
+    },
+    "christmas_lights": {
+      "type": "christmas-lights",
+      "settings": {
+        "enabled": true,
+        "style": "hanging",
+        "twinkle": true,
+        "spacing": 48,
+        "wire_color": "#1f3527",
+        "background": "#2f4a37"
+      }
     }
   },
   "order": [
     "announcement_bar_nADt8t",
+    "christmas_lights",
     "header"
   ]
 }
