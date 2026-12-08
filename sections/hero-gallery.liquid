@@ -34,7 +34,7 @@
               {%- endif -%}
             </div>
 
-            <div class="hero-gallery__content hero-gallery__content--{{ block.settings.text_position }}{% if block.settings.darken_image == false %} hero-gallery__content--no-overlay{% endif %}">
+            <div class="hero-gallery__content hero-gallery__content--{{ block.settings.text_position }}{% if block.settings.darken_image == false %} hero-gallery__content--no-overlay{% endif %}{% if block.settings.desktop_whole_photo and block.settings.image != blank %} hero-gallery__content--beside-photo" style="--photo-ratio: {{ block.settings.image.aspect_ratio }};{% endif %}">
               <div class="hero-gallery__text">
                 {%- if block.settings.eyebrow != blank -%}
                   <p class="hero-gallery__eyebrow">{{ block.settings.eyebrow }}</p>
@@ -401,6 +401,20 @@
     .hero-gallery__content--left_side .hero-gallery__text {
       justify-items: start;
       max-width: min(25rem, 32vw);
+    }
+
+    /* Whole-photo slides: text is centred in the blurred space beside the photo */
+    .hero-gallery__content.hero-gallery__content--beside-photo {
+      right: min(60%, calc((100svh - var(--announcement-bar-height, 0px)) * var(--photo-ratio, .75)));
+      justify-content: center;
+      text-align: center;
+      padding-inline: 3rem;
+      background: rgb(35 31 32 / .28);
+    }
+
+    .hero-gallery__content--beside-photo .hero-gallery__text {
+      justify-items: center;
+      max-width: min(32rem, 100%);
     }
 
     .hero-gallery__heading {
