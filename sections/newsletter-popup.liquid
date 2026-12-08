@@ -1,5 +1,5 @@
 {%- unless request.page_type == 'captcha' or section.settings.show_only_on_index and template != 'index' -%}
-  {%- unless section.settings.show_only_for_visitors and customer -%}
+  {%- unless section.settings.hide_for_account_holders and customer -%}
     {%- assign posted_successfully = false -%}
     {%- assign newsletter_id = 'newsletter-' | append: section.id -%}
 
@@ -15,7 +15,11 @@
       {% if section.settings.show_only_once %}
         only-once
       {% endif %}
-      apparition-delay="{{ section.settings.apparition_delay }}"
+      {% if section.settings.trigger == 'idle' %}
+        idle-delay="{{ section.settings.idle_delay }}"
+      {% else %}
+        apparition-delay="{{ section.settings.apparition_delay }}"
+      {% endif %}
       {% if posted_successfully %}
         open
       {% endif %}
@@ -46,7 +50,13 @@
         {%- if section.settings.show_newsletter_form -%}
           {%- form 'customer', id: newsletter_id, class: 'form' -%}
             {%- if form.posted_successfully? -%}
-              {%- capture success_message -%}{{ 'general.newsletter.subscribed_successfully' | t }}{%- endcapture -%}
+              {%- capture success_message -%}
+                {%- if section.settings.success_message != blank -%}
+                  {{- section.settings.success_message -}}
+                {%- else -%}
+                  {{- 'general.newsletter.subscribed_successfully' | t -}}
+                {%- endif -%}
+              {%- endcapture -%}
               {%- render 'banner', content: success_message, status: 'success', text_alignment: 'center' -%}
 
               <script>
@@ -88,6 +98,27 @@
       "id": "color_scheme",
       "label": "t:global.colors.scheme",
       "default": "scheme-3"
+    },
+    {
+      "type": "select",
+      "id": "trigger",
+      "label": "Show the popup",
+      "options": [
+        { "value": "idle", "label": "When the visitor is inactive" },
+        { "value": "delay", "label": "After a delay" }
+      ],
+      "default": "delay"
+    },
+    {
+      "type": "range",
+      "id": "idle_delay",
+      "min": 10,
+      "max": 120,
+      "step": 5,
+      "unit": "sec",
+      "label": "Inactivity before the popup appears",
+      "info": "No mouse, keyboard, scroll or touch activity for this long",
+      "default": 30
     },
     {
       "type": "range",
@@ -140,6 +171,12 @@
       "id": "button_text",
       "label": "t:global.text.button_text",
       "default": "Subscribe"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Message after signing up",
+      "info": "Leave empty for the default \"thanks for subscribing\" message"
     }
   ]
 }

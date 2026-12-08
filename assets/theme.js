@@ -5413,9 +5413,44 @@ if (!window.customElements.get("multiple-media-with-text")) {
 var NewsletterPopup = class extends PopIn {
   connectedCallback() {
     super.connectedCallback();
-    if (this.shouldAppearAutomatically) {
+    if (!this.shouldAppearAutomatically) {
+      return;
+    }
+    if (this.hasAttribute("idle-delay")) {
+      this.startIdleTimer();
+    } else {
       setTimeout(() => this.show(), this.apparitionDelay);
     }
+  }
+  // Opens the popup once the visitor has done nothing (no mouse, keyboard, scroll or touch) for "idle-delay" seconds.
+  // Any activity restarts the countdown. It waits while another drawer or popup is open or the tab is in the background.
+  startIdleTimer() {
+    const idleDelay = parseInt(this.getAttribute("idle-delay") || 30) * 1e3;
+    const activityEvents = ["mousemove", "mousedown", "keydown", "scroll", "wheel", "touchstart"];
+    const listenerOptions = { passive: true, capture: true, signal: this.abortController.signal };
+    let timer;
+    const restart = () => {
+      clearTimeout(timer);
+      timer = setTimeout(onIdle, idleDelay);
+    };
+    const stop = () => {
+      clearTimeout(timer);
+      activityEvents.forEach((eventName) => window.removeEventListener(eventName, restart, listenerOptions));
+    };
+    const onIdle = () => {
+      const otherOverlayOpen = Array.from(document.querySelectorAll("[open]")).some((element) => element !== this && element.tagName !== "DETAILS" && element.tagName !== "DIALOG-CLOSE-BUTTON");
+      if (document.hidden || otherOverlayOpen) {
+        restart();
+        return;
+      }
+      stop();
+      if (this.shouldAppearAutomatically) {
+        this.show();
+      }
+    };
+    activityEvents.forEach((eventName) => window.addEventListener(eventName, restart, listenerOptions));
+    this.abortController.signal.addEventListener("abort", () => clearTimeout(timer));
+    restart();
   }
   get apparitionDelay() {
     return parseInt(this.getAttribute("apparition-delay") || 0) * 1e3;

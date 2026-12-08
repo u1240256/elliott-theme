@@ -35,14 +35,17 @@
       "type": "newsletter-popup",
       "settings": {
         "color_scheme": "",
+        "trigger": "idle",
+        "idle_delay": 30,
         "apparition_delay": 5,
-        "show_only_on_index": true,
+        "show_only_on_index": false,
         "hide_for_account_holders": true,
         "show_only_once": true,
         "show_newsletter_form": true,
-        "title": "Signup for our newsletter",
-        "content": "Describe what your customers will receive when subscribing to your newsletter.",
-        "button_text": "Subscribe"
+        "title": "Sign up with your email for 15% off your first order",
+        "content": "",
+        "button_text": "Claim now",
+        "success_message": "You're in! Use code WELCOME15 at checkout for 15% off your first order."
       }
     },
     "privacy-banner": {
