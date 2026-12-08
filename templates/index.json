@@ -225,20 +225,38 @@
     "new-trending": {
       "type": "featured-collections",
       "blocks": {
-        "collection-1": {
+        "collection-red": {
           "type": "collection",
           "settings": {
-            "collection": "all",
+            "collection": "ladybug-red",
             "products_count": 10,
             "vary_products": true,
-            "title": "New & Trending",
-            "link_url": "shopify://collections/new-arrivals",
+            "link_text": "View all"
+          }
+        },
+        "collection-green": {
+          "type": "collection",
+          "settings": {
+            "collection": "pine-green",
+            "products_count": 10,
+            "vary_products": true,
+            "link_text": "View all"
+          }
+        },
+        "collection-white": {
+          "type": "collection",
+          "settings": {
+            "collection": "snuggle-white",
+            "products_count": 10,
+            "vary_products": true,
             "link_text": "View all"
           }
         }
       },
       "block_order": [
-        "collection-1"
+        "collection-red",
+        "collection-green",
+        "collection-white"
       ],
       "settings": {
         "color_scheme": "scheme-1",
@@ -252,7 +270,7 @@
         "link_position": "header",
         "header_alignment": "left",
         "heading_style": "h2",
-        "subheading": "",
+        "subheading": "New & Trending",
         "hide_collection_title": false
       }
     },
