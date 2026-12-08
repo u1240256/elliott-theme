@@ -48,7 +48,7 @@
         "gift_note": {
           "type": "feature_with_icon",
           "settings": {
-            "text": "Make it a gift at checkout!",
+            "text": "Gift boxes are currently unavailable",
             "link": "",
             "icon": "picto-gift",
             "icon_width": 20,

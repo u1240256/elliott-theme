@@ -456,3 +456,25 @@
 .price-list--product sale-price {
   font-size: 1.75rem;
 }
+
+/* Product names on collection and product grids: larger so they're easy to read */
+.product-card__info .product-title {
+  font-size: 1.125rem;
+  line-height: 1.35;
+}
+
+@media screen and (min-width: 1000px) {
+  .product-card__info .product-title {
+    font-size: 1.3125rem;
+  }
+}
+
+/* Footer social icons: larger and fully visible */
+.footer .social-media--list {
+  --social-media-icon-size: 2rem;
+  --social-media-list-gap: 1rem 2.25rem;
+}
+
+.footer .social-media--list .social-media__item {
+  opacity: .85;
+}
