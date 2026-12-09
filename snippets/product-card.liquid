@@ -96,7 +96,19 @@
 
         {%- liquid
           if show_secondary_image and product.media.size > 1
-            assign next_media = product.metafields.custom.card_hover_image.value | default: product.media[product.featured_media.position] | default: product.media[1]
+            # Hover shows the fabric texture: the first "swatch" photo that isn't already the card image
+            assign texture_media = nil
+            for media in product.media
+              if media.id == featured_media.id
+                continue
+              endif
+              assign media_text = media.alt | append: ' ' | append: media.preview_image.src | downcase
+              if media_text contains 'swatch'
+                assign texture_media = media
+                break
+              endif
+            endfor
+            assign next_media = product.metafields.custom.card_hover_image.value | default: texture_media | default: product.media[product.featured_media.position] | default: product.media[1]
 
             if next_media != blank
               echo next_media | image_url: width: next_media.width | image_tag: class: 'product-card__image product-card__image--secondary', loading: 'lazy', fetchpriority: 'low', sizes: sizes, widths: '200,300,400,500,600,700,800,1000,1200,1400,1600,1800', draggable: 'false', aria-hidden: 'true'
@@ -207,6 +219,16 @@
             endfor
 
             assign secondary_media = colourway.media[1]
+            for media in colourway.media
+              if media.id == colourway.featured_media.id
+                continue
+              endif
+              assign media_text = media.alt | append: ' ' | append: media.preview_image.src | downcase
+              if media_text contains 'swatch'
+                assign secondary_media = media
+                break
+              endif
+            endfor
           -%}
 
           {%- capture swatch_id -%}colourway-{{ quick_buy_context }}-{{ section.id }}-{{ block.id }}-{{ product.id }}-{{ colourway.id }}{%- endcapture -%}
