@@ -62,6 +62,14 @@
     "footer": {
       "type": "footer",
       "blocks": {
+        "links_JdPzpB": {
+          "type": "links",
+          "settings": {
+            "menu": "helpful-information",
+            "show_menu_title": true,
+            "menu_title": ""
+          }
+        },
         "newsletter": {
           "type": "newsletter",
           "settings": {
@@ -89,6 +97,7 @@
         }
       },
       "block_order": [
+        "links_JdPzpB",
         "newsletter",
         "links",
         "text"
