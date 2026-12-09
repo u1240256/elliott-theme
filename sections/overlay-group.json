@@ -34,10 +34,10 @@
     "newsletter-popup": {
       "type": "newsletter-popup",
       "settings": {
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "trigger": "delay_exit",
-        "idle_delay": 30,
         "apparition_delay": 8,
+        "idle_delay": 30,
         "show_only_on_index": false,
         "hide_for_account_holders": true,
         "reshow_after_days": 7,
