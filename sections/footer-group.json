@@ -93,6 +93,9 @@
         "links",
         "text"
       ],
+      "custom_css": [
+        ".footer__block .h6 {font-size: 18px; font-weight: 600;}"
+      ],
       "settings": {
         "color_scheme": "",
         "separate_section_with_border": false,
