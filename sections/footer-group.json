@@ -62,14 +62,6 @@
     "footer": {
       "type": "footer",
       "blocks": {
-        "links_JdPzpB": {
-          "type": "links",
-          "settings": {
-            "menu": "helpful-information",
-            "show_menu_title": true,
-            "menu_title": ""
-          }
-        },
         "newsletter": {
           "type": "newsletter",
           "settings": {
@@ -77,6 +69,14 @@
             "content": "<p>New colors, restocks and little moments worth sharing, straight to your inbox.</p>",
             "button_background": "",
             "button_text_color": ""
+          }
+        },
+        "links_JdPzpB": {
+          "type": "links",
+          "settings": {
+            "menu": "helpful-information",
+            "show_menu_title": true,
+            "menu_title": ""
           }
         },
         "links": {
@@ -97,8 +97,8 @@
         }
       },
       "block_order": [
-        "links_JdPzpB",
         "newsletter",
+        "links_JdPzpB",
         "links",
         "text"
       ],
