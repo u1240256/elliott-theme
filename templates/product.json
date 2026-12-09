@@ -25,6 +25,12 @@
             "rating_mode": "rating"
           }
         },
+        "color_siblings": {
+          "type": "color_siblings",
+          "settings": {
+            "option_name": "Color"
+          }
+        },
         "variant_picker": {
           "type": "variant_picker",
           "settings": {
@@ -33,7 +39,7 @@
             "swatch_selector_style": "block_swatch",
             "variant_image_options": "",
             "variant_image_show_underline": false,
-            "size_chart_page": ""
+            "size_chart_page": "size-guide"
           }
         },
         "inventory": {
@@ -104,12 +110,6 @@
             "show_below_gallery": true,
             "stack_products": false,
             "show_quick_buy": true
-          }
-        },
-        "color_siblings": {
-          "type": "color_siblings",
-          "settings": {
-            "option_name": "Color"
           }
         }
       },
