@@ -33,6 +33,7 @@
     },
     "newsletter-popup": {
       "type": "newsletter-popup",
+      "disabled": true,
       "settings": {
         "color_scheme": "scheme-1",
         "trigger": "delay_exit",
