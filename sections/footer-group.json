@@ -11,52 +11,6 @@
   "type": "footer",
   "name": "Footer group",
   "sections": {
-    "footer": {
-      "type": "footer",
-      "blocks": {
-        "newsletter": {
-          "type": "newsletter",
-          "settings": {
-            "title": "Join the family",
-            "content": "<p>New colors, restocks and little moments worth sharing, straight to your inbox.</p>",
-            "button_background": "",
-            "button_text_color": ""
-          }
-        },
-        "links": {
-          "type": "links",
-          "settings": {
-            "menu": "footer",
-            "show_menu_title": true,
-            "menu_title": ""
-          }
-        },
-        "text": {
-          "type": "text",
-          "settings": {
-            "title": "Elliott and Me",
-            "content": "<p>Every child has an “and Me.” Soft, gentle pieces for the morning cuddles, the little adventures and the sleepy nights.</p>",
-            "enable_follow_on_shop": true
-          }
-        }
-      },
-      "block_order": [
-        "newsletter",
-        "links",
-        "text"
-      ],
-      "settings": {
-        "color_scheme": "",
-        "separate_section_with_border": false,
-        "show_social_media": true,
-        "show_payment_icons": true,
-        "show_powered_by_shopify": true,
-        "show_country_selector": true,
-        "show_country_name": true,
-        "show_country_flag": true,
-        "show_locale_selector": true
-      }
-    },
     "brand-benefits": {
       "type": "brand-benefits",
       "blocks": {
@@ -103,6 +57,52 @@
         "heading": "Soft. Safe. Made for little ones.",
         "subheading": "Thoughtfully designed clothing for your baby’s comfort and your peace of mind.",
         "separate_section_with_border": true
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "newsletter": {
+          "type": "newsletter",
+          "settings": {
+            "title": "<strong>Join the family</strong>",
+            "content": "<p>New colors, restocks and little moments worth sharing, straight to your inbox.</p>",
+            "button_background": "",
+            "button_text_color": ""
+          }
+        },
+        "links": {
+          "type": "links",
+          "settings": {
+            "menu": "footer",
+            "show_menu_title": true,
+            "menu_title": "<strong>Customer Care</strong>"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "title": "Elliott and Me",
+            "content": "<p>Every child has an “and Me.” Soft, gentle pieces for the morning cuddles, the little adventures and the sleepy nights.</p>",
+            "enable_follow_on_shop": true
+          }
+        }
+      },
+      "block_order": [
+        "newsletter",
+        "links",
+        "text"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "show_social_media": true,
+        "show_payment_icons": true,
+        "show_powered_by_shopify": true,
+        "show_country_selector": true,
+        "show_country_name": true,
+        "show_country_flag": true,
+        "show_locale_selector": true
       }
     }
   },
