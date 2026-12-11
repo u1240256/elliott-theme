@@ -21,22 +21,22 @@
         "question-1": {
           "type": "question",
           "settings": {
-            "question": "Do you ship overseas?",
-            "answer": "<p>Yes, we ship all over the world. Shipping costs will apply, and will be added at checkout. We run discounts and promotions all year, so stay tuned for exclusive deals.</p>"
+            "question": "Do you ship internationally?",
+            "answer": "<p>Not yet. We currently ship to the contiguous 48 United States only, so we are unable to ship to Alaska, Hawaii or international addresses at this time. Shipping is free on orders of $75 or more; orders under $75 ship for a flat rate of $7.95.</p>"
           }
         },
         "question-2": {
           "type": "question",
           "settings": {
-            "question": "How long will it take to get my orders?",
-            "answer": "<p>It depends on where you are. Orders processed here will take 5-7 business days to arrive. Overseas deliveries can take anywhere from 7-16 days. Delivery details will be provided in your confirmation email.</p>"
+            "question": "How long will it take to get my order?",
+            "answer": "<p>Orders are processed within 1–2 business days. Standard delivery then takes 3–7 business days. Tracking details will be included in your shipping confirmation email.</p>"
           }
         },
         "question-3": {
           "type": "question",
           "settings": {
-            "question": "Any question?",
-            "answer": "<p>You can contact us through our contact page! We will be happy to assist you.</p>"
+            "question": "Have another question?",
+            "answer": "<p>Email us at support@elliottandme.com or use our contact page. We’re happy to help!</p>"
           }
         }
       },
