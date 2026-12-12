@@ -53,6 +53,7 @@
         },
         "gift_note": {
           "type": "feature_with_icon",
+          "disabled": true,
           "settings": {
             "text": "Gift boxes are currently unavailable",
             "link": "",
