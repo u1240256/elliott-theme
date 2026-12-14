@@ -127,6 +127,9 @@
         "fabric_care",
         "complementary_products"
       ],
+      "custom_css": [
+        "summary,.accordion__toggle,.accordion__toggle h6,.accordion__title,.toggle__title {font-size: 18px !important;}"
+      ],
       "settings": {
         "color_scheme": "scheme-1",
         "allow_transparent_header": false,
@@ -146,6 +149,9 @@
     },
     "related-products": {
       "type": "related-products",
+      "custom_css": [
+        ".section-header .prose > p.h6 {font-size: 18px;}"
+      ],
       "settings": {
         "color_scheme": "scheme-1",
         "separate_section_with_border": false,
