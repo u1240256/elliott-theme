@@ -43,12 +43,12 @@
         "hide_for_account_holders": true,
         "reshow_after_days": 7,
         "show_teaser": true,
-        "teaser_text": "15% off",
+        "teaser_text": "20% off",
         "show_newsletter_form": true,
-        "title": "Sign up with your email for 15% off your first order",
+        "title": "Sign up with your email for 20% off your first order",
         "content": "",
         "button_text": "Claim now",
-        "success_message": "You're in! Use code WELCOME15 at checkout for 15% off your first order."
+        "success_message": "You're in! Use code WELCOME15 at checkout for 20% off your first order."
       }
     },
     "privacy-banner": {
